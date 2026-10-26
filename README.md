@@ -2,7 +2,7 @@
 
 **Hourly traffic forecasting with honest evaluation and uncertainty.**
 
-Status: **Part 9 complete - frozen final evaluation and offline historical demo.** Final portfolio presentation and acceptance review remain.
+Status: **All ten project parts complete, 26 October 2026.** Historical research prototype; see the [acceptance record](docs/ACCEPTANCE.md) for verification scope and remaining limitations.
 
 [![Data contract tests](https://github.com/Kisara00555/trafficpulse/actions/workflows/tests.yml/badge.svg)](https://github.com/Kisara00555/trafficpulse/actions/workflows/tests.yml)
 
@@ -12,7 +12,7 @@ Can we forecast the next hour's reported westbound I-94 traffic volume more reli
 
 This is a historical research prototype for a hypothetical traffic-operations analyst. An explicitly hypothetical capacity-planning exercise now compares shortfall and unused-capacity penalties across nine scenarios. The data do not contain staffing, costs, speed, incidents, or travel time. Traffic volume is not a direct measure of congestion, and this project cannot demonstrate reduced congestion or real savings.
 
-## What makes the planned project useful in an interview
+## What this project demonstrates
 
 - Forecasting with time-based evaluation and explicit information-availability rules.
 - Data engineering that catches missing hours and repeated timestamps, not just null cells.
@@ -20,7 +20,14 @@ This is a historical research prototype for a hypothetical traffic-operations an
 - Prediction intervals, calibration checks, and transparent operational scenarios.
 - Reproducible code, meaningful tests, documented decisions, and incremental Git history.
 
-Some capabilities are still planned. See [the roadmap](docs/ROADMAP.md) for completion status and the delivery timeline targeting **26 October 2026**.
+See [the roadmap](docs/ROADMAP.md) for actual completion dates. The [resume evidence](docs/PORTFOLIO.md), [interview guide](docs/INTERVIEW_GUIDE.md), and [reproduction guide](docs/REPRODUCIBILITY.md) provide the final handoff. Interview proficiency requires your own practice; no completed learner interview is claimed.
+
+## Start here
+
+- **Result:** MAE 185.6 versus 272.9 vehicles/hour for the weekday/hour baseline on 6,533 observed Jan-Sep 2018 hours: 32.0% lower average absolute error. [Full result and caveats](docs/HOLDOUT_RESULTS.md).
+- **Reliability:** nominal 90% ranges covered 90.6% overall, but only 78.4% at 22:00. One historical station does not establish current operational performance.
+- **Demo:** open [demo/index.html](demo/index.html) locally; it replays 48 preselected historical hours, with actual-count reveal. It is not live inference.
+- **Reproduce:** follow the [fresh-clone instructions](docs/REPRODUCIBILITY.md); preserve the final report and use the documented frozen verification path.
 
 ## Part 1 source audit
 
@@ -109,7 +116,7 @@ The download is about 396 KB. Repeated runs reuse the local archive and verify i
 
 ## Repository guide
 
-Part 2: run `python -m trafficpulse.prepare` after Part 1. This creates ignored local CSVs in `data/processed/` and a reproducible [manifest](reports/part02_manifest.json). Part 3: run `python -m trafficpulse.baselines`; this reads only the training and validation CSVs and writes the [baseline report](reports/part03_baselines.json) and charts in `reports/`. The executed notebook is [03_training_baselines.ipynb](notebooks/03_training_baselines.ipynb). For notebook execution use Python 3.12+ with `nbformat nbclient ipykernel nbconvert`; from the repository root set `PYTHONPATH` to `src` (PowerShell: `$env:PYTHONPATH='src'`; macOS/Linux: `export PYTHONPATH=src`), then run `python -m nbconvert --execute --to notebook --inplace notebooks/03_training_baselines.ipynb`. The standard-library pipeline supports Python 3.10+. Missing targets remain blank; weather is retained only in the raw source. See the [latest learning note](docs/daily/2026-10-24.md).
+Part 2: run `python -m trafficpulse.prepare` after Part 1. This creates ignored local CSVs in `data/processed/` and a reproducible [manifest](reports/part02_manifest.json). Part 3: run `python -m trafficpulse.baselines`; this reads only the training and validation CSVs and writes the [baseline report](reports/part03_baselines.json) and charts in `reports/`. The executed notebook is [03_training_baselines.ipynb](notebooks/03_training_baselines.ipynb). For notebook execution use Python 3.12+ with `nbformat nbclient ipykernel nbconvert`; from the repository root set `PYTHONPATH` to `src` (PowerShell: `$env:PYTHONPATH='src'`; macOS/Linux: `export PYTHONPATH=src`), then run `python -m nbconvert --execute --to notebook --inplace notebooks/03_training_baselines.ipynb`. The standard-library pipeline supports Python 3.10+. Missing targets remain blank; weather is retained only in the raw source. See the [latest learning note](docs/daily/2026-10-26.md).
 
 - `src/trafficpulse/data.py`: download, source verification, structural audit.
 - `src/trafficpulse/baselines.py`: training-only summaries and identical-population validation scores.
@@ -118,7 +125,7 @@ Part 2: run `python -m trafficpulse.prepare` after Part 1. This creates ignored 
 - `docs/PROJECT_BRIEF.md`: forecasting contract and evaluation plan.
 - `docs/DATA_CARD.md`: field meanings, source, license, and limits.
 - `docs/ROADMAP.md`: one learning milestone per session.
-- `docs/daily/2026-10-24.md`: latest plain-language explanation and interview practice.
+- `docs/daily/2026-10-26.md`: latest plain-language explanation and interview practice.
 - `.github/workflows/tests.yml`: automated tests on each push and pull request. [Initial GitHub verification passed](https://github.com/Kisara00555/trafficpulse/actions/runs/37206079243).
 
 ## Source and license
@@ -129,4 +136,4 @@ Source data are licensed **CC BY 4.0**. The source covers a single historical Mi
 
 ## Portfolio integrity
 
-This repository is being developed with AI assistance as a guided learning project. The learner should run each milestone, explain its assumptions, and make substantive choices before describing the finished project as their own interview work. Resume claims must describe completed, measured work. No invented accuracy, savings, deployment, or users.
+This repository was developed with AI assistance as a learning project. The learner should run each milestone, explain its assumptions, and make substantive choices before describing the finished project as their own interview work. Resume claims must describe completed, measured work. No invented accuracy, savings, deployment, or users.

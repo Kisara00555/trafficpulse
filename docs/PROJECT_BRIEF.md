@@ -9,7 +9,7 @@ A hypothetical traffic-operations analyst needs an hourly demand forecast and un
 - Unit: one source-clock hour at Minnesota DoT ATR station 301, westbound I-94.
 - Target: reported traffic count for hour t.
 - Issue time: the start of hour t; one-hour horizon.
-- Conservative availability assumption: only observations timestamped at or before t-2 are usable, allowing one extra hour for reporting. Real reporting latency is unknown. Test sensitivity later.
+- Conservative availability assumption: only observations timestamped at or before t-2 are usable, allowing one extra hour for reporting. Real reporting latency is unknown. Latency sensitivity was not evaluated and remains a limitation; it is outside the completed scope.
 - Calendar features for t are knowable. Holiday features require a documented calendar, not simply copying a sparse raw label.
 - Actual weather during t is not known at issue time. Exclude it from the production-style feature set. Archived weather forecasts are not currently available. Historical weather could be used only at permitted lags.
 - No random row split. Repeated timestamps must belong to one partition.
@@ -35,7 +35,11 @@ A hypothetical traffic-operations analyst needs an hourly demand forecast and un
 - Explain the main error patterns, limitations, and operational assumptions in ordinary language.
 - Provide a small demo and a reproducible run path. Deployment is optional and cannot be claimed unless verified.
 
-## Current decisions and open questions
+## Final status, 26 October 2026
+
+All ten artifact milestones are complete; see the [acceptance record](ACCEPTANCE.md) for verified scope, open limitations and publication evidence. [Portfolio evidence](PORTFOLIO.md), [interview practice](INTERVIEW_GUIDE.md) and [reproduction instructions](REPRODUCIBILITY.md) complete the handoff. This is an AI-assisted historical research prototype. Learner proficiency, live deployment and measured operational impact are not asserted. The final holdout remains consumed; no further scientific tuning is authorized by the maintenance schedule.
+
+## Dated decisions and open questions
 
 Part 9 completed on 24 October 2026 after the specification freeze and first evaluation on 23 October. The tree achieved holdout MAE 185.6 versus 272.9 for the weekday/hour baseline across 6,533 identical observed targets; its nominal 90% ranges covered 90.6% overall but only 78.4% at hour 22. A local 48-hour historical replay demo is provided. No settings were changed using holdout outcomes. The final holdout is now consumed, not available for model selection. See [HOLDOUT_RESULTS.md](HOLDOUT_RESULTS.md). Part 10 now targets 25 October, with final review/handoff on 26 October; there is no spare day for further delays.
 
