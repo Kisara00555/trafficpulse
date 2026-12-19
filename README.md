@@ -132,7 +132,7 @@ Part 2: run `python -m trafficpulse.prepare` after Part 1. This creates ignored 
 
 Hogue, J. (2019). *Metro Interstate Traffic Volume*. UCI Machine Learning Repository. [DOI: 10.24432/C5X60B](https://doi.org/10.24432/C5X60B). [Official dataset page](https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume).
 
-Source data are licensed **CC BY 4.0**. The source covers a single historical Minnesota traffic station and does not establish performance on current traffic or other locations. No software license has been selected yet; choose one before broader distribution.
+Source data are licensed **CC BY 4.0**. The source covers a single historical Minnesota traffic station and does not establish performance on current traffic or other locations. The software is licensed under the [MIT License](LICENSE).
 
 ## Portfolio integrity
 
